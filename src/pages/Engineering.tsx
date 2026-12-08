@@ -160,10 +160,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
       <div className="flex flex-col lg:flex-row gap-8 items-stretch">
         {/* ---------------- Side menu ---------------- */}
         <aside className="lg:w-72 shrink-0">
-          <div className="rounded-lg bg-[rgba(0,0,0,0.6)] backdrop-blur-sm border border-white/10 shadow-[0px_0px_20px_4px_rgba(0,0,0,0.6)] p-3">
-            <p className="hidden lg:block px-3 pt-2 pb-4 text-xs uppercase tracking-[0.3em] text-white/50">
-              Disciplines
-            </p>
+          <div className="lg:pt-14">
             <ul className="relative flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible eng-no-scrollbar">
               {/* sliding active indicator */}
               <span
@@ -188,16 +185,6 @@ const Engineering = ({ categories }: EngineeringProps) => {
                       aria-current={active}
                       className="group relative z-[1] flex w-full items-center gap-3 rounded-md px-4 py-3 text-left cursor-pointer"
                     >
-                      <span
-                        className={
-                          "text-sm font-bold tabular-nums transition-colors duration-300 " +
-                          (active
-                            ? "text-primary"
-                            : "text-white/40 group-hover:text-white/70")
-                        }
-                      >
-                        {pad(i + 1)}
-                      </span>
                       {Icon && (
                         <Icon
                           size={20}
@@ -219,9 +206,6 @@ const Engineering = ({ categories }: EngineeringProps) => {
                           }
                         >
                           {cat.title}
-                        </span>
-                        <span className="hidden lg:block text-xs text-white/50 truncate">
-                          {cat.slides.length} projects · {cat.subtitle}
                         </span>
                       </span>
                     </button>

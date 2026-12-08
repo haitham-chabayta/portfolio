@@ -103,7 +103,7 @@ const Dashboard = ({ itemsArray }: DashboardProps) => {
           <div className="w-28 h-28 rounded-full border-3 -mx-1 z-[2] border-gray-500 flex">
             <img
               className="w-full h-full rounded-full object-cover object-center"
-              src="/assets/images/personal/profile-pic.jpg"
+              src="/assets/images/personal/PROFILE-PIC-2.png"
             />
           </div>
           <div className="flex items-center justify-start w-[80px] h-8 bg-[linear-gradient(to_left,rgba(var(--primary-rgb),0)_0%,rgba(var(--primary-rgb),0.5)_20%,rgba(var(--primary-rgb),1)_70%,rgba(var(--primary-rgb),1)_100%)]">

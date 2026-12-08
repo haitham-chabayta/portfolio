@@ -2,7 +2,8 @@ import { FC, ForwardRefExoticComponent, SVGProps } from "react";
 import { NavbarProps } from "../../src/components/Navbar";
 import { DashboardProps } from "../../src/pages/Dashboard";
 import { EngineeringProps } from "../../src/pages/Engineering";
-import { Activity, Box, IconProps, Settings, Tool } from "react-feather";
+import { DIYProps } from "../../src/pages/DIY";
+import { Activity, IconProps, Layers, Settings, Tool } from "react-feather";
 import GithubIcon from "../../src/components/Icon/GithubIcon";
 import InstagramIcon from "../../src/components/Icon/InstagramIcon";
 import LinkedInIcon from "../../src/components/Icon/LinkedInIcon";
@@ -84,9 +85,54 @@ export const navList: NavbarProps = {
       path: "/",
       activePrefixes: ["/project/"],
     },
-    { id: 2, title: "DIY", path: "/DIY" },
-    { id: 3, title: "Engineering", path: "/Engineering" },
+    { id: 2, title: "Engineering", path: "/Engineering" },
+    { id: 3, title: "DIY", path: "/DIY" },
     { id: 4, title: "Resume", path: "/Resume" },
+  ],
+};
+
+// Dummy data for the DIY page — each project has 2 images to cycle through.
+// DIY images live in /assets/images/DIY and are named
+// "project <N>_image <M>.jpg" — e.g. "project 1_image 2.jpg".
+// diyImages(1, 2) gives images 1..2 of project 1.
+const diyImages = (project: number, count: number, ext = "jpg") =>
+  Array.from({ length: count }, (_, i) =>
+    encodeURI(`/assets/images/DIY/project ${project}_image ${i + 1}.${ext}`)
+  );
+
+export const diyData: DIYProps = {
+  projects: [
+    {
+      id: 1,
+      title: "Hand-Stitched Leather Sneakers",
+      images: diyImages(1, 2),
+    },
+    {
+      id: 2,
+      title: "Wood-Carved Pendant",
+      images: diyImages(2, 2, "JPG"),
+    },
+    {
+      id: 3,
+      title: "Clay Snowman",
+      images: diyImages(3, 2),
+    },
+    {
+      id: 4,
+      title: "Brass Ring",
+      // Only one image exists for project 4 so far.
+      images: diyImages(4, 1, "JPG"),
+    },
+    {
+      id: 5,
+      title: "Heart-Shaped Box",
+      images: diyImages(5, 2, "JPG"),
+    },
+    {
+      id: 6,
+      title: "Hand-Stitched Shoulder Bag",
+      images: diyImages(6, 2),
+    },
   ],
 };
 
@@ -95,90 +141,90 @@ export const engineeringData: EngineeringProps = {
   categories: [
     {
       id: 1,
-      title: "Mechanical Design",
-      subtitle: "CAD modelling, mechanisms & tolerancing",
-      Icon: Settings,
+      title: "Manufacturing drawings",
+      subtitle: "Detail & assembly drawings, GD&T and BOMs",
+      Icon: Tool,
       slides: [
         {
           id: 101,
           title: "Triplex Pump Crankshaft",
           description:
-            "Three-throw crankshaft designed for balanced plunger loading, with bearing seats toleranced for long service life under high pressure.",
+            "Detail drawing of the three-throw crankshaft, with bearing seats toleranced for long service life under high pressure.",
           image: "/assets/images/dashboard-cards/pump-card.png",
           tags: ["SolidWorks", "GD&T", "Bearings"],
         },
         {
           id: 102,
-          title: "900° Thumb Steering Mechanism",
+          title: "Pump Baseplate & Mounting",
           description:
-            "Compact gear-train translating thumb input into a full 900° steering range while keeping the controller handheld.",
-          image: "/assets/images/dashboard-cards/controller-card.png",
-          tags: ["Gear Train", "Ergonomics"],
+            "Welded baseplate with integrated leakage recovery and machined mounting pads for motor alignment.",
+          image: "/assets/images/dashboard-cards/pump-card.png",
+          tags: ["Welding", "Machining"],
         },
         {
           id: 103,
-          title: "Multiwell Plate Valve Ramp",
+          title: "Showcase Room Joinery",
           description:
-            "Cam-driven valve ramp that sequences pneumatic channels across the organ-on-chip plate with a single linear actuator.",
-          image: "/assets/images/dashboard-cards/ooc-card.png",
-          tags: ["Pneumatics", "Cam Design"],
+            "Wooden interior panels designed for flat-pack transport and tool-free assembly on site.",
+          image: "/assets/images/dashboard-cards/olympics-card.png",
+          tags: ["Woodwork", "Flat-pack"],
         },
         {
           id: 104,
-          title: "Sanitizer Loading Tray",
+          title: "Controller Assembly Line-up",
           description:
-            "Sliding tray with soft-close rails and rounded edges, sized for kindergarten toys and safe for little hands.",
-          image: "/assets/images/dashboard-cards/sanitizer-card.png",
-          tags: ["Sheet Metal", "Safety"],
+            "Exploded assembly drawing and BOM preparing the controller for small-batch injection moulding.",
+          image: "/assets/images/dashboard-cards/controller-card.png",
+          tags: ["DFM", "BOM", "Injection Moulding"],
         },
       ],
     },
     {
       id: 2,
-      title: "Prototyping",
-      subtitle: "3D printing, iteration & testing rigs",
-      Icon: Box,
+      title: "FEA",
+      subtitle: "Finite element stress analysis",
+      Icon: Settings,
       slides: [
         {
           id: 201,
-          title: "Controller Shell — Rev. C",
-          description:
-            "Third FDM iteration of the controller housing, refined for grip comfort and snap-fit assembly without screws.",
-          image: "/assets/images/dashboard-cards/controller-card.png",
-          tags: ["FDM", "Snap-fits"],
-        },
-        {
-          id: 202,
-          title: "Showcase Room Scale Model",
-          description:
-            "1:10 laser-cut wood and acrylic mock-up used to validate mirror angles and lighting before full-size build.",
-          image: "/assets/images/dashboard-cards/olympics-card.png",
-          tags: ["Laser Cutting", "Lighting"],
-        },
-        {
-          id: 203,
-          title: "Microfluidic Layer Stack",
-          description:
-            "Resin-printed test layers for checking channel sealing and alignment pins across the chip stack.",
-          image: "/assets/images/dashboard-cards/ooc-card.png",
-          tags: ["SLA", "Microfluidics"],
-        },
-      ],
-    },
-    {
-      id: 3,
-      title: "Simulation",
-      subtitle: "FEA, CFD & motion studies",
-      Icon: Activity,
-      slides: [
-        {
-          id: 301,
           title: "Pump Head Stress Analysis",
           description:
             "Static FEA of the pump head under peak discharge pressure, used to optimise wall thickness and fillet radii.",
           image: "/assets/images/dashboard-cards/pump-card.png",
           tags: ["FEA", "Safety Factor"],
         },
+      ],
+    },
+    {
+      id: 4,
+      title: "Structural calculations",
+      subtitle: "Hand calcs, fatigue & safety factors",
+      Icon: Layers,
+      slides: [
+        {
+          id: 401,
+          title: "Crankshaft Fatigue Check",
+          description:
+            "Hand calculations and FEA verification of crankshaft fatigue life under cyclic plunger loading.",
+          image: "/assets/images/dashboard-cards/pump-card.png",
+          tags: ["Fatigue", "Hand Calcs"],
+        },
+        {
+          id: 402,
+          title: "Sanitizer Frame Structure",
+          description:
+            "Structural check of the sanitizer frame and loading-tray rails under full load, with tipping safety margins.",
+          image: "/assets/images/dashboard-cards/sanitizer-card.png",
+          tags: ["Structural", "Sheet Metal"],
+        },
+      ],
+    },
+    {
+      id: 3,
+      title: "Simulation",
+      subtitle: "CFD, flow & motion studies",
+      Icon: Activity,
+      slides: [
         {
           id: 302,
           title: "Sanitizer Airflow Study",
@@ -202,38 +248,6 @@ export const engineeringData: EngineeringProps = {
             "Flow simulation through the chip's pneumatic path to balance actuation pressure across all wells.",
           image: "/assets/images/dashboard-cards/ooc-card.png",
           tags: ["Flow", "Pneumatics"],
-        },
-      ],
-    },
-    {
-      id: 4,
-      title: "Manufacturing",
-      subtitle: "DFM, assembly & production drawings",
-      Icon: Tool,
-      slides: [
-        {
-          id: 401,
-          title: "Pump Baseplate & Mounting",
-          description:
-            "Welded baseplate with integrated leakage recovery and machined mounting pads for motor alignment.",
-          image: "/assets/images/dashboard-cards/pump-card.png",
-          tags: ["Welding", "Machining"],
-        },
-        {
-          id: 402,
-          title: "Showcase Room Joinery",
-          description:
-            "Wooden interior panels designed for flat-pack transport and tool-free assembly on site.",
-          image: "/assets/images/dashboard-cards/olympics-card.png",
-          tags: ["Woodwork", "Flat-pack"],
-        },
-        {
-          id: 403,
-          title: "Controller Assembly Line-up",
-          description:
-            "Exploded assembly drawing and BOM preparing the controller for small-batch injection moulding.",
-          image: "/assets/images/dashboard-cards/controller-card.png",
-          tags: ["DFM", "BOM", "Injection Moulding"],
         },
       ],
     },
