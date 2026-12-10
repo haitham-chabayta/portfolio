@@ -85,7 +85,7 @@ export const navList: NavbarProps = {
       path: "/",
       activePrefixes: ["/project/"],
     },
-    { id: 2, title: "Engineering", path: "/Engineering" },
+    { id: 2, title: "Projects", path: "/Projects" },
     { id: 3, title: "DIY", path: "/DIY" },
     { id: 4, title: "Resume", path: "/Resume" },
   ],
@@ -141,63 +141,63 @@ export const engineeringData: EngineeringProps = {
   categories: [
     {
       id: 1,
-      title: "Manufacturing drawings",
+      title: "Reciprocating Pump Head",
       subtitle: "Detail & assembly drawings, GD&T and BOMs",
       Icon: Tool,
       slides: [
         {
           id: 101,
-          title: "Triplex Pump Crankshaft",
+          title: "Pump Head on the Skid",
           description:
-            "Detail drawing of the three-throw crankshaft, with bearing seats toleranced for long service life under high pressure.",
-          image: "/assets/images/dashboard-cards/pump-card.png",
-          tags: ["SolidWorks", "GD&T", "Bearings"],
+            "Render of the complete pump skid, with the reciprocating pump head highlighted.",
+          image: "/assets/images/PROJECTS/project%201_image%201.png",
+          tags: ["Render", "Pump Skid"],
         },
         {
           id: 102,
-          title: "Pump Baseplate & Mounting",
+          title: "Pump Head Assembly Drawing",
           description:
-            "Welded baseplate with integrated leakage recovery and machined mounting pads for motor alignment.",
-          image: "/assets/images/dashboard-cards/pump-card.png",
-          tags: ["Welding", "Machining"],
+            "Assembly drawing of the flanged triplex pump head, with section view and bill of materials.",
+          image: "/assets/images/PROJECTS/project%201_image%202.jpg",
+          tags: ["Assembly Drawing", "BOM"],
         },
         {
           id: 103,
-          title: "Showcase Room Joinery",
+          title: "Adapter Detail Drawing",
           description:
-            "Wooden interior panels designed for flat-pack transport and tool-free assembly on site.",
-          image: "/assets/images/dashboard-cards/olympics-card.png",
-          tags: ["Woodwork", "Flat-pack"],
+            "Detail drawing of a 1\" to 1/2\" adapter in 316L stainless steel, with section views and dimensions.",
+          image: "/assets/images/PROJECTS/project%201_image%203.jpg",
+          tags: ["Detail Drawing", "316L"],
         },
         {
           id: 104,
-          title: "Controller Assembly Line-up",
+          title: "General Arrangement Drawing",
           description:
-            "Exploded assembly drawing and BOM preparing the controller for small-batch injection moulding.",
-          image: "/assets/images/dashboard-cards/controller-card.png",
-          tags: ["DFM", "BOM", "Injection Moulding"],
+            "General arrangement of the pump skid, with overall dimensions, connections and pump data.",
+          image: "/assets/images/PROJECTS/project%201_image%204.jpg",
+          tags: ["General Arrangement", "Dimensions"],
         },
       ],
     },
     {
       id: 2,
-      title: "FEA",
+      title: "Mining Mask Front Cover",
       subtitle: "Finite element stress analysis",
       Icon: Settings,
       slides: [
         {
           id: 201,
-          title: "Pump Head Stress Analysis",
+          title: "Front Cover Prototype",
           description:
-            "Static FEA of the pump head under peak discharge pressure, used to optimise wall thickness and fillet radii.",
-          image: "/assets/images/dashboard-cards/pump-card.png",
-          tags: ["FEA", "Safety Factor"],
+            "A close look at the physical prototype of the mask's front cover.",
+          image: "/assets/images/PROJECTS/project%202_image%201_10s.mp4",
+          tags: ["Prototype", "Video"],
         },
       ],
     },
     {
       id: 4,
-      title: "Structural calculations",
+      title: "Kindergarten Toy Sanitizing Device",
       subtitle: "Hand calcs, fatigue & safety factors",
       Icon: Layers,
       slides: [
@@ -221,7 +221,7 @@ export const engineeringData: EngineeringProps = {
     },
     {
       id: 3,
-      title: "Simulation",
+      title: "Double Diaphragm Pump Skid",
       subtitle: "CFD, flow & motion studies",
       Icon: Activity,
       slides: [

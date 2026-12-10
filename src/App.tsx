@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Resume from "./pages/Resume/Resume";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Dashboard";
@@ -26,8 +26,13 @@ const App = () => {
               element={<DIY projects={diyData.projects} />}
             />
             <Route
-              path="/Engineering"
+              path="/Projects"
               element={<Engineering categories={engineeringData.categories} />}
+            />
+            {/* Old URL, kept so existing links still work */}
+            <Route
+              path="/Engineering"
+              element={<Navigate to="/Projects" replace />}
             />
             <Route path="/Resume" element={<Resume />} />
           </Routes>

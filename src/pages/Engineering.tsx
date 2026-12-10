@@ -19,6 +19,7 @@ export type EngineeringSlide = {
   id: number;
   title: string;
   description: string;
+  // Image path, or an .mp4 path for a silent looping video.
   image: string;
   tags?: string[];
 };
@@ -36,7 +37,11 @@ export type EngineeringProps = {
 };
 
 const AUTOPLAY_MS = 6000;
+// Videos stay up long enough to play through once.
+const VIDEO_MS = 10000;
 const SWIPE_THRESHOLD = 50;
+
+const isVideo = (src: string) => /\.mp4$/i.test(src);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -199,7 +204,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
                       <span className="flex flex-col min-w-0 transition-transform duration-300 group-hover:translate-x-1">
                         <span
                           className={
-                            "uppercase font-bold whitespace-nowrap text-shadow-[0px_1px_5px_rgb(0,0,0)] transition-colors duration-300 " +
+                            "uppercase font-bold whitespace-nowrap lg:whitespace-normal text-shadow-[0px_1px_5px_rgb(0,0,0)] transition-colors duration-300 " +
                             (active
                               ? "text-primary"
                               : "text-white group-hover:text-primary")
@@ -310,7 +315,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
                         key={`progress-${slide.stamp}`}
                         className="h-full origin-left bg-primary shadow-[0_0_8px_rgba(var(--primary-rgb),0.9)] animate-eng-progress"
                         style={{
-                          animationDuration: `${AUTOPLAY_MS}ms`,
+                          animationDuration: `${current && isVideo(current.image) ? VIDEO_MS : AUTOPLAY_MS}ms`,
                           animationPlayState: autoplayRunning
                             ? "running"
                             : "paused",
@@ -340,12 +345,22 @@ const Engineering = ({ categories }: EngineeringProps) => {
                           : "grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:-translate-y-1")
                       }
                     >
-                      <img
-                        src={s.image}
-                        alt=""
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
+                      {isVideo(s.image) ? (
+                        <video
+                          src={s.image}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <img
+                          src={s.image}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      )}
                       <span
                         className={
                           "absolute inset-x-0 bottom-0 px-2 py-1 text-[10px] uppercase font-bold text-white text-left truncate bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-300 " +
@@ -379,20 +394,43 @@ const SlideView = ({
 }: SlideViewProps) => (
   <div className={"absolute inset-0 " + className}>
     {/* blurred ambient fill */}
-    <img
-      src={slide.image}
-      alt=""
-      aria-hidden
-      className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-60"
-    />
+    {isVideo(slide.image) ? (
+      <video
+        src={slide.image}
+        aria-hidden
+        muted
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-60"
+      />
+    ) : (
+      <img
+        src={slide.image}
+        alt=""
+        aria-hidden
+        className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-60"
+      />
+    )}
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0)_30%,rgba(0,0,0,0.7)_100%)]" />
 
-    {/* main photo with slow ken-burns zoom */}
-    <img
-      src={slide.image}
-      alt={slide.title}
-      className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] animate-eng-kenburns"
-    />
+    {/* main photo (slow ken-burns zoom) or video */}
+    {isVideo(slide.image) ? (
+      <video
+        src={slide.image}
+        aria-label={slide.title}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 h-full w-full object-contain"
+      />
+    ) : (
+      <img
+        src={slide.image}
+        alt={slide.title}
+        className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] animate-eng-kenburns"
+      />
+    )}
 
     {/* caption */}
     <div
