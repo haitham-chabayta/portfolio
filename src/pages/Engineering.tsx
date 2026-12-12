@@ -162,7 +162,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
 
   return (
     <section className="animate-eng-fade-up">
-      <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-8 items-stretch">
         {/* ---------------- Side menu ---------------- */}
         <aside className="lg:w-72 shrink-0">
           <div className="lg:pt-14">
@@ -223,18 +223,18 @@ const Engineering = ({ categories }: EngineeringProps) => {
 
         {/* ---------------- Gallery ---------------- */}
         <div key={category.id} className="flex-1 min-w-0 animate-eng-fade-up">
-          <div className="flex items-baseline justify-between gap-4 mb-4">
+          <div className="flex items-baseline justify-between gap-4 mb-3 sm:mb-4">
             <div className="min-w-0">
-              <h2 className="text-2xl text-white uppercase font-bold text-shadow-[0px_1px_5px_rgb(0,0,0)] truncate">
+              <h2 className="text-xl sm:text-2xl text-white uppercase font-bold text-shadow-[0px_1px_5px_rgb(0,0,0)] truncate">
                 {category.title}
               </h2>
-              <p className="text-white/70 font-light text-shadow-[0px_1px_5px_rgb(0,0,0)]">
+              <p className="text-sm sm:text-base text-white/70 font-light text-shadow-[0px_1px_5px_rgb(0,0,0)]">
                 {category.subtitle}
               </p>
             </div>
             {count > 0 && (
               <p className="shrink-0 text-white text-shadow-[0px_1px_5px_rgb(0,0,0)] tabular-nums">
-                <span className="text-3xl font-bold text-primary">
+                <span className="text-2xl sm:text-3xl font-bold text-primary">
                   {pad(slide.index + 1)}
                 </span>
                 <span className="text-white/50"> / {pad(count)}</span>
@@ -248,7 +248,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
             <>
               {/* Stage */}
               <div
-                className="group relative h-[clamp(320px,58vh,620px)] overflow-hidden rounded-lg bg-black shadow-[0px_0px_20px_4px_rgb(0,0,0)] select-none"
+                className="group relative h-[clamp(260px,56dvh,540px)] lg:h-[clamp(300px,calc(100dvh-345px),680px)] overflow-hidden rounded-lg bg-black shadow-[0px_0px_20px_4px_rgb(0,0,0)] select-none"
                 onMouseEnter={() => setHovering(true)}
                 onMouseLeave={() => setHovering(false)}
                 onTouchStart={onTouchStart}
@@ -288,7 +288,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
                       type="button"
                       onClick={prev}
                       aria-label="Previous slide"
-                      className="absolute left-4 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-sm cursor-pointer opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
+                      className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-sm cursor-pointer opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 pointer-coarse:opacity-100 pointer-coarse:translate-x-0 hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
                     >
                       <ChevronLeft />
                     </button>
@@ -296,7 +296,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
                       type="button"
                       onClick={next}
                       aria-label="Next slide"
-                      className="absolute right-4 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-sm cursor-pointer opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
+                      className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-sm cursor-pointer opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 pointer-coarse:opacity-100 pointer-coarse:translate-x-0 hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
                     >
                       <ChevronRight />
                     </button>
@@ -304,7 +304,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
                       type="button"
                       onClick={() => setPaused((p) => !p)}
                       aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-                      className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-sm cursor-pointer hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
+                      className="absolute right-2 top-2 sm:right-4 sm:top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-sm cursor-pointer hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
                     >
                       {paused ? <Play size={16} /> : <Pause size={16} />}
                     </button>
@@ -328,7 +328,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
               </div>
 
               {/* Thumbnails */}
-              <div className="mt-5 flex gap-3 overflow-x-auto pt-2 pb-3 px-1 eng-no-scrollbar">
+              <div className="mt-3 sm:mt-5 flex gap-2 sm:gap-3 overflow-x-auto pt-2 pb-3 px-1 eng-no-scrollbar">
                 {slides.map((s, i) => {
                   const active = i === slide.index;
                   return (
@@ -339,7 +339,7 @@ const Engineering = ({ categories }: EngineeringProps) => {
                       aria-label={`Show ${s.title}`}
                       style={{ animationDelay: `${i * 70}ms` }}
                       className={
-                        "relative shrink-0 h-20 w-32 overflow-hidden rounded-md cursor-pointer animate-eng-fade-up transition-all duration-300 shadow-[0px_6px_5px_0px_rgba(0,0,0,0.6)] " +
+                        "relative shrink-0 h-14 w-22 sm:h-20 sm:w-32 overflow-hidden rounded-md cursor-pointer animate-eng-fade-up transition-all duration-300 shadow-[0px_6px_5px_0px_rgba(0,0,0,0.6)] " +
                         (active
                           ? "ring-2 ring-primary -translate-y-1 scale-105"
                           : "grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:-translate-y-1")
@@ -435,18 +435,18 @@ const SlideView = ({
     {/* caption */}
     <div
       className={
-        "absolute left-4 right-4 bottom-6 sm:left-6 sm:right-auto sm:max-w-md rounded-lg bg-black/55 backdrop-blur-md border border-white/10 border-l-4 border-l-primary p-5 " +
+        "absolute left-3 right-3 bottom-4 sm:left-6 sm:right-auto sm:bottom-6 sm:max-w-md rounded-lg bg-black/55 backdrop-blur-md border border-white/10 border-l-4 border-l-primary p-3 sm:p-5 " +
         (animateCaption ? "animate-eng-caption" : "")
       }
     >
-      <h3 className="text-xl text-white uppercase font-bold text-shadow-[0px_1px_5px_rgb(0,0,0)]">
+      <h3 className="text-base sm:text-xl text-white uppercase font-bold text-shadow-[0px_1px_5px_rgb(0,0,0)]">
         {slide.title}
       </h3>
-      <p className="mt-2 text-sm leading-relaxed text-white/85 font-light">
+      <p className="mt-1 sm:mt-2 text-xs sm:text-sm leading-relaxed text-white/85 font-light line-clamp-3 sm:line-clamp-none">
         {slide.description}
       </p>
       {slide.tags && slide.tags.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 hidden sm:flex flex-wrap gap-2">
           {slide.tags.map((tag) => (
             <span
               key={tag}

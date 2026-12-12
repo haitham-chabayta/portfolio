@@ -157,13 +157,13 @@ const Section = ({
   delay?: number;
 }) => (
   <section
-    className={`${panel} p-6 animate-eng-fade-up`}
+    className={`${panel} p-4 sm:p-6 animate-eng-fade-up`}
     style={{ animationDelay: `${delay}ms` }}
   >
     <h2
-      className={`flex items-center gap-3 text-2xl uppercase font-bold text-primary mb-5 ${shadow}`}
+      className={`flex items-center gap-3 text-lg sm:text-2xl uppercase font-bold text-primary mb-4 sm:mb-5 ${shadow}`}
     >
-      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/60 bg-primary/10">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/60 bg-primary/10">
         {icon}
       </span>
       {title}
@@ -236,30 +236,30 @@ export default function Resume() {
     <div className="mx-auto max-w-6xl space-y-6 pb-10">
       {/* ---------------- Header ---------------- */}
       <header
-        className={`${panel} flex flex-col md:flex-row items-center gap-6 p-6 animate-eng-fade-up`}
+        className={`${panel} flex flex-col md:flex-row items-center gap-4 sm:gap-6 p-4 sm:p-6 animate-eng-fade-up`}
       >
         <img
           src={profile.photo}
           alt={profile.name}
-          className="h-36 w-36 shrink-0 rounded-full object-cover shadow-[0_0_20px_rgba(var(--primary-rgb),0.35)]"
+          className="h-28 w-28 sm:h-36 sm:w-36 shrink-0 rounded-full object-cover shadow-[0_0_20px_rgba(var(--primary-rgb),0.35)]"
         />
         <div className="flex-1 min-w-0 text-center md:text-left">
-          <h1 className={`text-4xl md:text-5xl font-bold text-white ${shadow}`}>
+          <h1 className={`text-3xl sm:text-4xl md:text-5xl font-bold text-white ${shadow}`}>
             {profile.name}
           </h1>
-          <p className={`mt-1 text-xl uppercase tracking-[0.2em] text-primary ${shadow}`}>
+          <p className={`mt-1 text-base sm:text-xl uppercase tracking-[0.2em] text-primary ${shadow}`}>
             {profile.role}
           </p>
           <ul className="mt-4 flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-white/80">
             {contacts.map((c) => (
-              <li key={c.label} className="flex items-center gap-2">
+              <li key={c.label} className="flex items-center gap-2 min-w-0">
                 <span className="text-primary">{c.icon}</span>
                 {c.href ? (
                   <a
                     href={c.href}
                     target={c.href.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer"
-                    className="hover:text-primary transition-colors"
+                    className="break-all hover:text-primary transition-colors"
                   >
                     {c.label}
                   </a>
@@ -273,16 +273,16 @@ export default function Resume() {
         <DownloadButton className="shrink-0" />
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
         {/* ---------------- Main column ---------------- */}
         <div className="space-y-6 lg:col-span-2">
           <Section title="Professional Experience" icon={<Briefcase size={18} />} delay={80}>
-            <ol className="relative space-y-8 border-l border-primary/40 pl-6">
+            <ol className="relative space-y-8 border-l border-primary/40 pl-5 sm:pl-6">
               {experience.map((job) => (
                 <li key={job.company} className="relative">
-                  <span className="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-primary shadow-[0_0_8px_rgba(var(--primary-rgb),0.9)]" />
+                  <span className="absolute -left-[27px] sm:-left-[31px] top-2 h-3 w-3 rounded-full bg-primary shadow-[0_0_8px_rgba(var(--primary-rgb),0.9)]" />
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className={`text-xl text-white ${shadow}`}>
+                    <h3 className={`text-lg sm:text-xl text-white ${shadow}`}>
                       <span className="font-bold">{job.role}</span>
                       <span className="text-white/60"> · {job.company}</span>
                     </h3>

@@ -14,7 +14,7 @@ const App = () => {
     <main className="main-body-container">
       <Router>
         <Navbar itemsArray={navList.itemsArray} />
-        <section className="pt-12 pb-4 px-10">
+        <section className="pt-6 sm:pt-8 lg:pt-12 pb-6 lg:pb-4 px-4 sm:px-6 lg:px-10">
           <Routes>
             <Route
               path="/"

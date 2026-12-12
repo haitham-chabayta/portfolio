@@ -10,7 +10,15 @@
 }
 
 body {
-  @apply bg-[url('/assets/images/bg-images/body-bg.jpg')] bg-cover bg-no-repeat min-h-screen;
+  @apply min-h-dvh bg-black;
+  overflow-x: hidden;
+}
+
+/* Background lives on a fixed layer so it always fills the screen, however
+   long the page is (background-attachment: fixed doesn't work on iOS). */
+body::before {
+  content: "";
+  @apply fixed inset-0 -z-10 bg-[url('/assets/images/bg-images/body-bg.jpg')] bg-cover bg-center lg:bg-left-top bg-no-repeat;
 }
 
 body,
@@ -28,6 +36,12 @@ body * {
   font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   @apply text-sm text-white text-shadow-[0px_1px_5px_rgb(0,0,0)];
+}
+
+@media (width < 48rem) {
+  .video-slider .MuiSlider-markLabel {
+    display: none;
+  }
 }
 
 .video-slider .MuiSlider-markLabel.MuiSlider-markLabelActive {

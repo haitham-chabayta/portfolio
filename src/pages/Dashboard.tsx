@@ -20,19 +20,30 @@ const Dashboard = ({ itemsArray }: DashboardProps) => {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [loaded, setLoaded] = useState(false);
 
+  // The fanned-out tilt only applies from tablet width up; on phones the
+  // cards sit straight in a swipeable row.
   const rotationMap = {
-    0: "rotate-[-8deg] mt-12",
-    1: "rotate-[-4deg] mt-2",
-    2: "rotate-[0deg]",
-    3: "rotate-[4deg] mt-2",
-    4: "rotate-[8deg] mt-12",
+    0: "md:rotate-[-8deg] md:mt-12",
+    1: "md:rotate-[-4deg] md:mt-2",
+    2: "md:rotate-[0deg]",
+    3: "md:rotate-[4deg] md:mt-2",
+    4: "md:rotate-[8deg] md:mt-12",
   };
 
   return (
     <section>
-      <section className="mb-10">
-        <div className="flex items-start justify-center gap-32 mb-3 px-18">
+      <section className="mb-6 md:mb-10">
+        <div className="flex items-start md:justify-center gap-5 md:gap-6 lg:gap-16 2xl:gap-32 mb-3 -mx-4 sm:-mx-6 md:mx-0 px-[19vw] md:px-8 lg:px-18 pt-2 pb-4 md:p-0 overflow-x-auto md:overflow-visible snap-x snap-mandatory eng-no-scrollbar">
           {itemsArray.map((item, indx) => (
+            <div
+              key={item.id}
+              className={
+                rotationMap[indx] +
+                // Phones: fixed-width swipe cards. Tablet/laptop: cards share the
+                // row, capped so the whole page still fits on short laptop screens.
+                " shrink-0 snap-center w-[62vw] max-w-[280px] md:w-auto md:shrink md:grow md:basis-0 md:max-w-[max(110px,calc((100dvh-520px)*0.5625))]"
+              }
+            >
             <Link
               onMouseEnter={() => {
                 if (timeoutRef.current) {
@@ -49,10 +60,8 @@ const Dashboard = ({ itemsArray }: DashboardProps) => {
                 }, 300);
               }}
               to={`/project/${item.id}`}
-              key={item.id}
               className={
-                rotationMap[indx] +
-                " shadow-[0px_8px_5px_0px_rgba(0,0,0,0.75)] grow aspect-[9/16] hover:scale-[1.1] hover:contrast-[1.15] hover:saturate-[1.15]  transition-all duration-300" +
+                "relative block shadow-[0px_8px_5px_0px_rgba(0,0,0,0.75)] aspect-[9/16] hover:scale-[1.1] hover:contrast-[1.15] hover:saturate-[1.15]  transition-all duration-300" +
                 (activeItem && activeItem.id !== item.id && showInfo
                   ? " grayscale-100"
                   : "")
@@ -60,11 +69,19 @@ const Dashboard = ({ itemsArray }: DashboardProps) => {
             >
               <ImageWithSkeleton src={item.image} alt={item.title} />
             </Link>
+            {/* Phones have no hover, so the title sits under each card */}
+            <h3 className="md:hidden mt-4 text-center text-lg leading-snug text-white text-shadow-[0px_1px_5px_rgb(0,0,0)]">
+              {item.title}
+            </h3>
+            <p className="md:hidden mt-1 text-center text-sm font-light text-white/80 text-shadow-[0px_1px_5px_rgb(0,0,0)]">
+              {item.description}
+            </p>
+            </div>
           ))}
         </div>
         <div
           className={
-            "flex justify-center relative transation-all duration-300 " +
+            "hidden md:flex justify-center relative overflow-x-clip transation-all duration-300 " +
             (showInfo ? "opacity-100" : "opacity-0")
           }
         >

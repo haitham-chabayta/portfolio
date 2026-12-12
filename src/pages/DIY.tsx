@@ -91,7 +91,8 @@ const DIY = ({ projects }: DIYProps) => {
     // On large screens: always 3 columns, each card sized so both rows
     // (4:5 row + 5:4 row = 2.05 × card width tall, plus titles, gap, navbar
     // and page padding + frames ≈ 285px) fit in the viewport without scrolling.
-    <section className="mx-auto max-w-[1452px] grid justify-center gap-x-24 gap-y-8 grid-cols-[repeat(auto-fill,min(420px,100%))] lg:grid-cols-[repeat(3,min(420px,calc((100vh_-_285px)/2.05),calc((100%_-_192px)/3)))]">
+    // Phones: 1 column; tablets / landscape phones: 2 columns.
+    <section className="mx-auto max-w-[1452px] grid justify-center gap-x-6 lg:gap-x-24 gap-y-8 grid-cols-[min(420px,100%)] sm:grid-cols-[repeat(2,min(420px,calc((100%_-_24px)/2)))] lg:grid-cols-[repeat(3,min(420px,calc((100dvh_-_285px)/2.05),calc((100%_-_192px)/3)))]">
       {projects.map((project, i) => (
         <DIYCard
           key={project.id}

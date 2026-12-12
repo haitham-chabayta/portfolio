@@ -20,14 +20,14 @@ const Navbar = ({ itemsArray }: NavbarProps) => {
 
   return (
     <nav>
-      <ul className="flex justify-around pb-1 bg-[rgba(0,0,0,0.6)] pt-10 ps-4 pe-[7.5rem]">
+      <ul className="flex justify-between sm:justify-around items-end pb-1 bg-[rgba(0,0,0,0.6)] pt-5 sm:pt-7 lg:pt-10 px-3 sm:ps-4 lg:pe-[7.5rem]">
         {itemsArray.map((item) => (
-          <li key={item.id} className="px-2">
+          <li key={item.id} className="px-1 sm:px-2">
             <NavLink
               to={item.path}
               end={item.path === "/"}
               className={({ isActive }) =>
-                "text-shadow-[0px_1px_5px_rgb(0,0,0)] font-bold text-2xl uppercase hover:text-primary hover:text-[28px] transition-all duration-300 " +
+                "text-shadow-[0px_1px_5px_rgb(0,0,0)] font-bold whitespace-nowrap uppercase text-[13px] min-[400px]:text-sm sm:text-lg lg:text-2xl hover:text-primary lg:hover:text-[28px] transition-all duration-300 " +
                 (isActive || matchesPrefix(item.activePrefixes)
                   ? "text-primary"
                   : "text-white")
