@@ -149,49 +149,81 @@ export const engineeringData: EngineeringProps = {
           id: 101,
           title: "Pump Head on the Skid",
           description:
-            "Render of the complete pump skid, with the reciprocating pump head highlighted.",
-          image: "/assets/images/PROJECTS/project%201_image%201.png",
-          tags: ["Render", "Pump Skid"],
+            "The finished triplex pump head in the workshop, mounted on its skid with the gearbox and electric motor.",
+          image: "/assets/images/PROJECTS/project%201_image%201.jpg",
+          tags: ["Photo", "Pump Skid"],
         },
         {
           id: 102,
-          title: "Pump Head Assembly Drawing",
+          title: "Pump Head Video",
           description:
-            "Assembly drawing of the flanged triplex pump head, with section view and bill of materials.",
-          image: "/assets/images/PROJECTS/project%201_image%202.jpg",
-          tags: ["Assembly Drawing", "BOM"],
+            "A video of the reciprocating pump head.",
+          image: "/assets/images/PROJECTS/project%201_image%202.mp4",
+          tags: ["Video"],
         },
         {
           id: 103,
-          title: "Adapter Detail Drawing",
+          title: "Pump Head Assembly Drawing",
           description:
-            "Detail drawing of a 1\" to 1/2\" adapter in 316L stainless steel, with section views and dimensions.",
+            "Assembly drawing of the flanged 3C120 P90 pump head group, with section view, isometric view and a 316L stainless steel bill of materials.",
           image: "/assets/images/PROJECTS/project%201_image%203.jpg",
-          tags: ["Detail Drawing", "316L"],
+          tags: ["Assembly Drawing", "BOM"],
         },
         {
           id: 104,
+          title: "Stuffing Box Detail Drawing",
+          description:
+            "Detail drawing of the 316L stuffing box, with section views, GD&T, H7 fits and a buttress thread detail.",
+          image: "/assets/images/PROJECTS/project%201_image%204.jpg",
+          tags: ["Detail Drawing", "GD&T"],
+        },
+        {
+          id: 105,
           title: "General Arrangement Drawing",
           description:
-            "General arrangement of the pump skid, with overall dimensions, connections and pump data.",
-          image: "/assets/images/PROJECTS/project%201_image%204.jpg",
+            "General arrangement of the lean glycol circulation pump skid, with overall dimensions, connections, nameplate and pump data.",
+          image: "/assets/images/PROJECTS/project%201_image%205.jpg",
           tags: ["General Arrangement", "Dimensions"],
         },
       ],
     },
     {
       id: 2,
-      title: "Mining Mask Front Cover",
-      subtitle: "Finite element stress analysis",
+      title: "Mining Mask",
+      subtitle: "Product design for injection moulding & ergonomics",
       Icon: Settings,
       slides: [
         {
           id: 201,
-          title: "Front Cover Prototype",
+          title: "Debris-Blocking Front Cover",
           description:
-            "A close look at the physical prototype of the mask's front cover.",
+            "The front cover I designed to block debris from reaching the filter, with an integrated button.",
           image: "/assets/images/PROJECTS/project%202_image%201_10s.mp4",
           tags: ["Prototype", "Video"],
+        },
+        {
+          id: 202,
+          title: "Draft Angles for Injection Moulding",
+          description:
+            "Draft angle analysis of the front cover, showing the part is suitable for injection moulding.",
+          image: "/assets/images/PROJECTS/project%202_image%202.png",
+          tags: ["Draft Analysis", "Injection Moulding"],
+        },
+        {
+          id: 203,
+          title: "Snap-Fit Assembly",
+          description:
+            "Section view of the working snap fits that hold each component of the front cover together.",
+          image: "/assets/images/PROJECTS/project%202_image%203.png",
+          tags: ["Snap Fits", "Section View"],
+        },
+        {
+          id: 204,
+          title: "Improved Head Straps",
+          description:
+            "The strap improvements I made to spread the mask's weight more evenly across the head, from CAD design to prototype.",
+          image: "/assets/images/PROJECTS/project%202_image%204.jpg",
+          tags: ["Ergonomics", "Prototype"],
         },
       ],
     },
