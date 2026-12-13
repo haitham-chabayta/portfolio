@@ -230,24 +230,73 @@ export const engineeringData: EngineeringProps = {
     {
       id: 4,
       title: "Kindergarten Toy Sanitizing Device",
-      subtitle: "Hand calcs, fatigue & safety factors",
+      subtitle:
+        "MSc synthesis project at Politecnico di Milano: product design, structure & manufacturing",
       Icon: Layers,
       slides: [
         {
           id: 401,
-          title: "Crankshaft Fatigue Check",
+          title: "Care Toy Sanitizer",
           description:
-            "Hand calculations and FEA verification of crankshaft fatigue life under cyclic plunger loading.",
-          image: "/assets/images/dashboard-cards/pump-card.png",
-          tags: ["Fatigue", "Hand Calcs"],
+            "Final render of Care, a drum-type device that sanitizes kindergarten toys, with a soft rounded shell and an LED status ring.",
+          image: "/assets/images/PROJECTS/project%203_image%201.jpg",
+          tags: ["Render", "Product Design"],
         },
         {
           id: 402,
-          title: "Sanitizer Frame Structure",
+          title: "Locking Wheel System",
           description:
-            "Structural check of the sanitizer frame and loading-tray rails under full load, with tipping safety margins.",
-          image: "/assets/images/dashboard-cards/sanitizer-card.png",
-          tags: ["Structural", "Sheet Metal"],
+            "Installation on lockable casters: one pedal step turns the king pin to lock or release the wheels, so staff can move the unit and park it securely.",
+          image: "/assets/images/PROJECTS/project%203_image%202.jpg",
+          tags: ["Installation", "Mechanism"],
+        },
+        {
+          id: 403,
+          title: "Interface Usability",
+          description:
+            "Exploded view of the interface subsystem (ABS buttons, springs, indicator lights and PCB), with on/off, small or big toy modes, start and a red stop button.",
+          image: "/assets/images/PROJECTS/project%203_image%203.jpg",
+          tags: ["Interface", "Injection Moulding"],
+        },
+        {
+          id: 404,
+          title: "External Loading Resistance",
+          description:
+            "FEM analysis of the structure when a child pushes or leans on it, with a maximum displacement of only 0.11 mm.",
+          image: "/assets/images/PROJECTS/project%203_image%204.jpg",
+          tags: ["FEM", "Structural"],
+        },
+        {
+          id: 405,
+          title: "Internal Structure",
+          description:
+            "The sheet-metal frame: front and back structures, the bottom structure and the pedal mount, which carry the drum and the mechanical parts.",
+          image: "/assets/images/PROJECTS/project%203_image%205.jpg",
+          tags: ["Sheet Metal", "Frame"],
+        },
+        {
+          id: 406,
+          title: "PCB Controller",
+          description:
+            "The control board, housed in a clip-on cover inside the base and cooled by a San Ace 40 fan, held in place with push-in plastic rivets.",
+          image: "/assets/images/PROJECTS/project%203_image%206.jpg",
+          tags: ["Electronics", "Cooling"],
+        },
+        {
+          id: 407,
+          title: "Manufacturing",
+          description:
+            "Full exploded view showing how each part is made: injection moulding, thermoforming, stamping, roll forming, deep drawing and welding.",
+          image: "/assets/images/PROJECTS/project%203_image%207.jpg",
+          tags: ["DFM", "Exploded View"],
+        },
+        {
+          id: 408,
+          title: "Care in the Classroom",
+          description:
+            "Care placed in kindergarten classrooms, where its compact rounded form fits in with the furniture and play areas.",
+          image: "/assets/images/PROJECTS/project%203_image%208.jpg",
+          tags: ["Context", "Render"],
         },
       ],
     },
