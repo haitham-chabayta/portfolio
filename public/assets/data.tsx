@@ -3,7 +3,7 @@ import { NavbarProps } from "../../src/components/Navbar";
 import { DashboardProps } from "../../src/pages/Dashboard";
 import { EngineeringProps } from "../../src/pages/Engineering";
 import { DIYProps } from "../../src/pages/DIY";
-import { Activity, IconProps, Layers, Settings, Tool } from "react-feather";
+import { IconProps } from "react-feather";
 import GithubIcon from "../../src/components/Icon/GithubIcon";
 import InstagramIcon from "../../src/components/Icon/InstagramIcon";
 import LinkedInIcon from "../../src/components/Icon/LinkedInIcon";
@@ -143,7 +143,6 @@ export const engineeringData: EngineeringProps = {
       id: 1,
       title: "Reciprocating Pump Head",
       subtitle: "Detail & assembly drawings, GD&T and BOMs",
-      Icon: Tool,
       slides: [
         {
           id: 101,
@@ -191,7 +190,6 @@ export const engineeringData: EngineeringProps = {
       id: 2,
       title: "Mining Mask",
       subtitle: "Product design for injection moulding & ergonomics",
-      Icon: Settings,
       slides: [
         {
           id: 201,
@@ -232,7 +230,6 @@ export const engineeringData: EngineeringProps = {
       title: "Kindergarten Toy Sanitizing Device",
       subtitle:
         "MSc synthesis project at Politecnico di Milano: product design, structure & manufacturing",
-      Icon: Layers,
       slides: [
         {
           id: 401,
@@ -303,32 +300,39 @@ export const engineeringData: EngineeringProps = {
     {
       id: 3,
       title: "Double Diaphragm Pump Skid",
-      subtitle: "CFD, flow & motion studies",
-      Icon: Activity,
+      subtitle: "API 675 skid: general arrangement, baseplate & assembly",
       slides: [
         {
-          id: 302,
-          title: "Sanitizer Airflow Study",
+          id: 301,
+          title: "General Arrangement Drawing",
           description:
-            "CFD study of air circulation in the drying chamber to remove dead zones and cut cycle time.",
-          image: "/assets/images/dashboard-cards/sanitizer-card.png",
-          tags: ["CFD", "Thermal"],
+            "General arrangement of the double-effect diaphragm water wash makeup pump skid, with overall dimensions, centre of gravity, foundation loads, allowable nozzle loads and thermal growth at the end connections.",
+          image: "/assets/images/PROJECTS/Project%204_image%201.jpg",
+          tags: ["General Arrangement", "API 675"],
+        },
+        {
+          id: 302,
+          title: "Pressure Instrumentation",
+          description:
+            "Pressure transmitter installed on the skid, with its isolation valve, flanged connection and earthing cable.",
+          image: "/assets/images/PROJECTS/Project%204_image%202.jpg",
+          tags: ["Photo", "Instrumentation"],
         },
         {
           id: 303,
-          title: "Trigger Return Spring",
+          title: "Baseplate Fabrication Drawing",
           description:
-            "Motion study tuning spring preload so acceleration and brake triggers feel progressive and return reliably.",
-          image: "/assets/images/dashboard-cards/controller-card.png",
-          tags: ["Motion Study", "Springs"],
+            "Fabrication drawing of the welded S235JR baseplate, with details of the lifting lugs, earthing bosses and cable entry plate.",
+          image: "/assets/images/PROJECTS/Project%204_image%203.jpg",
+          tags: ["Fabrication Drawing", "Welded Frame"],
         },
         {
           id: 304,
-          title: "Pneumatic Path Pressure Drop",
+          title: "Assembled Skid",
           description:
-            "Flow simulation through the chip's pneumatic path to balance actuation pressure across all wells.",
-          image: "/assets/images/dashboard-cards/ooc-card.png",
-          tags: ["Flow", "Pneumatics"],
+            "The assembled skid in the workshop: pump, gear reducer and motor on the baseplate, with supports, piping and earthing connections.",
+          image: "/assets/images/PROJECTS/Project%204_image%204.jpg",
+          tags: ["Photo", "Assembly"],
         },
       ],
     },
